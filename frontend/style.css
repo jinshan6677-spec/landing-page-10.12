@@ -1,0 +1,210 @@
+.transition-custom {
+  transition: all 0.3s ease;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.shadow-custom {
+  box-shadow: 0 0 10px 0 #E1E7F3;
+}
+
+.bg-gradient-custom {
+  background: linear-gradient(135deg, #1f2f4a 0%, #252d3e 100%);
+}
+
+/* 双行评论跑马灯样式 */
+.comment-dual-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 左右边缘渐变模糊效果 */
+.comment-dual-marquee-container::before,
+.comment-dual-marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.comment-dual-marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(17, 18, 20, 1) 0%, rgba(17, 18, 20, 0.8) 50%, rgba(17, 18, 20, 0) 100%);
+}
+
+.comment-dual-marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(17, 18, 20, 1) 0%, rgba(17, 18, 20, 0.8) 50%, rgba(17, 18, 20, 0) 100%);
+}
+
+.comment-row {
+    height: 140px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.comment-marquee {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    width: max-content;
+}
+
+/* 上行：从右往左滚动 */
+.comment-row-rtl .comment-marquee {
+    animation: marqueeRTL 45s linear infinite;
+}
+
+/* 下行：从左往右滚动 */
+.comment-row-ltr .comment-marquee {
+    animation: marqueeLTR 45s linear infinite;
+}
+
+.comment-item {
+    display: flex;
+    align-items: flex-start;
+    background: rgba(40, 45, 55, 0.9);
+    border-radius: 16px;
+    padding: 16px 20px;
+    min-width: 350px;
+    max-width: 420px;
+    flex-shrink: 0;
+    border: 1px solid rgba(60, 142, 255, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    height: 120px;
+}
+
+.comment-item img {
+    width: 48px;
+    height: 48px;
+    margin-right: 14px;
+    margin-top: 2px;
+    border: 2px solid rgba(60, 142, 255, 0.3);
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.comment-item .content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 2px;
+}
+
+.comment-item h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.comment-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    max-height: 75px;
+    overflow: hidden;
+}
+
+/* 悬停暂停效果 */
+.comment-row:hover .comment-marquee {
+    animation-play-state: paused;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .comment-dual-marquee-container::before,
+    .comment-dual-marquee-container::after {
+        width: 60px;
+    }
+    
+    .comment-row {
+        height: 180px;
+        margin-bottom: 10px;
+    }
+    
+    .comment-marquee {
+        gap: 12px;
+    }
+    
+    .comment-item {
+        min-width: 300px;
+        max-width: 340px;
+        padding: 20px 22px;
+        height: 160px;
+        border-radius: 14px;
+        align-items: flex-start;
+    }
+    
+    .comment-item img {
+        width: 46px;
+        height: 46px;
+        margin-right: 14px;
+        margin-top: 2px;
+    }
+    
+    .comment-item .content {
+        justify-content: flex-start;
+        padding-top: 2px;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .comment-item h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+    
+    .comment-item p {
+        font-size: 13px;
+        line-height: 1.5;
+        max-height: 110px;
+        overflow: hidden;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+    }
+}
+
+/* 动画关键帧 - 无缝循环滚动 */
+@keyframes marqueeRTL {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marqueeLTR {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
