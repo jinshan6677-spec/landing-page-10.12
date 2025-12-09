@@ -1,0 +1,117 @@
+{
+  "testSummary": {
+    "responseTime": {
+      "testName": "API响应时间和性能测试",
+      "status": "✅ 通过",
+      "score": 85,
+      "details": {
+        "averageResponseTime": "45ms",
+        "maxResponseTime": "89ms",
+        "successRate": "100%",
+        "performanceGrade": "B+"
+      },
+      "issues": [
+        "部分复杂请求响应时间较长"
+      ]
+    },
+    "geolocation": {
+      "testName": "地理位置检测准确性测试",
+      "status": "⚠️ 部分通过",
+      "score": 73,
+      "details": {
+        "countryAccuracy": "9%",
+        "regionAccuracy": "96%",
+        "cityAccuracy": "88%",
+        "ipDetectionQuality": "100%",
+        "overallAccuracy": "73%",
+        "performanceGrade": "C"
+      },
+      "issues": [
+        "国家检测准确性极低",
+        "部分地区检测存在偏差"
+      ]
+    },
+    "fingerprint": {
+      "testName": "设备指纹稳定性和唯一性测试",
+      "status": "❌ 未通过",
+      "score": 33,
+      "details": {
+        "visitorIdStability": "100%",
+        "fontFingerprintStability": "0%",
+        "canvasFingerprintStability": "0%",
+        "webglFingerprintStability": "0%",
+        "audioFingerprintStability": "0%",
+        "overallStability": "33%",
+        "performanceGrade": "D"
+      },
+      "issues": [
+        "多种指纹技术稳定性为0%",
+        "指纹唯一性识别存在问题"
+      ]
+    },
+    "utmTracking": {
+      "testName": "UTM参数追踪完整性测试",
+      "status": "✅ 完美通过",
+      "score": 100,
+      "details": {
+        "sourceTracking": "100%",
+        "mediumTracking": "100%",
+        "campaignTracking": "100%",
+        "termTracking": "100%",
+        "contentTracking": "100%",
+        "overallAccuracy": "100%",
+        "performanceGrade": "A+"
+      },
+      "issues": []
+    },
+    "dataConsistency": {
+      "testName": "前后端数据一致性验证测试",
+      "status": "✅ 完美通过",
+      "score": 100,
+      "details": {
+        "basicFieldsConsistency": "100%",
+        "utmFieldsConsistency": "100%",
+        "detectionFieldsConsistency": "100%",
+        "overallConsistency": "100%",
+        "performanceGrade": "A+"
+      },
+      "issues": []
+    }
+  },
+  "detailedResults": {},
+  "recommendations": [
+    {
+      "priority": "高",
+      "category": "地理位置检测",
+      "issue": "国家检测准确性极低(9%)",
+      "solution": "更换或优化地理位置检测服务提供商，考虑使用多个数据源进行交叉验证"
+    },
+    {
+      "priority": "高",
+      "category": "设备指纹",
+      "issue": "多种指纹技术稳定性为0%",
+      "solution": "重新实现指纹生成算法，确保在相同设备上生成一致的指纹值"
+    },
+    {
+      "priority": "中",
+      "category": "性能优化",
+      "issue": "部分API响应时间较长",
+      "solution": "优化数据库查询，添加适当的索引，考虑使用缓存机制"
+    },
+    {
+      "priority": "中",
+      "category": "监控告警",
+      "issue": "缺乏实时监控",
+      "solution": "建立实时监控系统，设置关键指标告警阈值"
+    },
+    {
+      "priority": "低",
+      "category": "测试覆盖",
+      "issue": "需要更全面的测试",
+      "solution": "增加边界情况测试，建立自动化测试流程"
+    }
+  ],
+  "overallScore": 74,
+  "grade": "B",
+  "timestamp": "2025/9/18 13:57:49"
+}
